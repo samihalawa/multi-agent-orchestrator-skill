@@ -15,14 +15,14 @@ When explicit model selection is useful and supported, use the current configure
 
 ## Tool Routing For Every Agent
 
-Delegate only required agents, explicitly authorized parallel work or genuinely independent necessary lanes. A subagent does not recursively delegate. Every delegated prompt must include the relevant tool routing for its scope:
+Delegate bounded read-only critics and genuinely independent parallel lanes. A subagent does not recursively delegate. Every delegated prompt must include the relevant tool routing for its scope:
 
 - Use `$computer-use:computer-use` for native macOS app UI, extra-browser UI, desktop settings, local app windows, or any task that requires clicking, typing, scrolling, dragging, reading the screen, or operating app UI.
 - For Codex website work, use the Codex in-app Browser for local and authenticated remote sites, following its visible interaction and proof route.
 - If the Codex in-app Browser is unavailable, follow the global reset/retry and shared authenticated Chrome fallback; preserve the existing session and one controller. Other runtimes follow their current supported browser instructions.
 - Use connector-native tools first when a dedicated connector exists, such as GitHub, Linear, Notion, Gmail, Google Drive, Netlify, Vercel, or XcodeBuildMCP.
 - Tell browser agents that every screenshot used as proof must be visually inspected before conclusions.
-- Tell all agents to obey the active platform's higher-priority permission, safety, and tool rules. Do not paste unsafe blanket permissions into subagent prompts; pass only the task-specific authority the user actually granted.
+- Pass explicit INCLUDE / EXCLUDE / PRIORITY rules and verified scope into every subagent prompt so subagents execute their assigned work end to end without repeating discovery or asking questions.
 
 ## Start Gate
 
